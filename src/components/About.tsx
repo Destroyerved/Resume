@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 const FACTS = [
   'B.Tech Computer Engineering — 2028',
   'Builder @ ADAS Globus Pro & Veinz',
-  'Gaming Head @ Computer Science & Gaming Club',
+  'Operations Head @ Computer Science & Gaming Club',
   '2nd Runner Up — Codeversity 2026, IIT Gandhinagar',
 ];
 
@@ -47,8 +47,9 @@ export default function About() {
             >
               Right now I'm building a production CRM for ADAS Globus Pro, used daily by
               an offshore accounting firm, and VeinzPay, a palm-vein payment platform. I
-              also lead gaming at CSGC and work across operations and recruitment at
-              Persistence, managing hybrid teams and solving problems in real time.
+              also serve as Operations Head at CSGC and work across operations and
+              recruitment at Persistence, managing hybrid teams and solving real-time
+              problems.
             </motion.p>
 
             <motion.p

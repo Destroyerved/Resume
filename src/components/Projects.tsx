@@ -10,6 +10,7 @@ type Project = {
   year: string;
   repo?: string;
   live?: string;
+  private?: boolean;
 };
 
 const PROJECTS: Project[] = [
@@ -20,7 +21,7 @@ const PROJECTS: Project[] = [
       'Production CRM and outreach platform for a US/Canada accounting-staffing firm. Contacts, deals, sequences, campaigns, and CAN-SPAM/CASL checks — in daily use since November 2026.',
     tags: ['TypeScript', 'PostgreSQL', 'Microsoft 365', 'n8n'],
     year: '2026',
-    repo: 'https://github.com/Destroyerved/adas-globus-crm',
+    private: true,
   },
   {
     id: '02',
@@ -29,7 +30,7 @@ const PROJECTS: Project[] = [
       'Palm-vein payment platform: POS terminal, double-entry ledger, merchant settlement, and wallet apps. The terminal matches; the server decides every limit, balance, and PIN step.',
     tags: ['C++', 'Node.js', 'Razorpay', 'Android'],
     year: '2026',
-    repo: 'https://github.com/Destroyerved/palmpayment',
+    private: true,
   },
   {
     id: '03',
@@ -38,7 +39,6 @@ const PROJECTS: Project[] = [
       "Investor site for VEINZ's palm-vein payment and identity product, with a scroll-driven 3D hand and a story told through the terminal, wall unit, and metro gate.",
     tags: ['Three.js', 'GSAP', 'Vite', 'Creative dev'],
     year: '2026',
-    repo: 'https://github.com/Destroyerved/Veinz.Co',
     live: 'https://veinz-eta.vercel.app',
   },
   {
@@ -48,7 +48,7 @@ const PROJECTS: Project[] = [
       'Staffing automation for NHS Allocate BankStaff. Watches shift boards, matches nurses by skill, band, place, and availability, and alerts the team before a shift disappears.',
     tags: ['TypeScript', 'SQLite', 'Browser extension', 'Automation'],
     year: '2026',
-    repo: 'https://github.com/Destroyerved/Domin8r',
+    private: true,
   },
   {
     id: '05',
@@ -137,6 +137,11 @@ function ProjectCard({ project }: { project: Project }) {
           {project.year} — {project.id}
         </div>
         <div className="flex items-center gap-4">
+          {project.private && (
+            <span className="font-mono text-[10px] uppercase tracking-widest text-white/30">
+              Private
+            </span>
+          )}
           {project.repo && (
             <a
               href={project.repo}
