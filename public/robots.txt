@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vedsharma.dev/sitemap.xml
-
-# Crawl-delay (optional, be nice to servers)
-Crawl-delay: 1
+Sitemap: https://vedresume.vercel.app/sitemap.xml

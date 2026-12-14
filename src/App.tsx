@@ -4,41 +4,44 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import Nav from './components/Nav';
 
 export default function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   return (
-    <div className="bg-[#050505] text-white min-h-screen selection:bg-white/30 selection:text-white relative">
+    <div
+      id="top"
+      className="relative min-h-screen bg-[#050505] text-white selection:bg-white/30 selection:text-white"
+    >
+      <a
+        href="#projects"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[70] focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-black"
+      >
+        Skip to work
+      </a>
+
       {/* Techy Grid Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
+      <div className="pointer-events-none fixed inset-0 z-0">
         <div className="absolute inset-0 bg-grid opacity-[0.2]"></div>
         <div className="absolute inset-x-0 top-0 h-[30vh] bg-gradient-to-b from-[#050505] to-transparent"></div>
         <div className="absolute inset-x-0 bottom-0 h-[30vh] bg-gradient-to-t from-[#050505] to-transparent"></div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050505_100%)] opacity-80"></div>
       </div>
-      
+
       {/* Scroll Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-white origin-left z-50 mix-blend-difference"
+        className="fixed left-0 right-0 top-0 z-[60] h-1 origin-left bg-white mix-blend-difference"
         style={{ scaleX }}
+        aria-hidden="true"
       />
-      
-      {/* Navigation Layer */}
-      <nav className="fixed top-0 left-0 right-0 p-6 lg:p-12 z-40 flex justify-between items-center mix-blend-difference" role="navigation" aria-label="Main navigation">
-        <div className="text-xs font-bold tracking-[0.3em] uppercase">Ved Sharma — B.Tech '28</div>
-        <div className="hidden md:flex space-x-8 text-[10px] tracking-widest uppercase text-white/50">
-          <a href="#about" className="hover:text-white transition-colors" aria-label="About section">About</a>
-          <a href="#skills" className="hover:text-white transition-colors" aria-label="Skills section">Skills</a>
-          <a href="#projects" className="hover:text-white transition-colors" aria-label="Projects section">Projects</a>
-          <a href="#contact" className="hover:text-white transition-colors" aria-label="Contact section">Contact</a>
-        </div>
-      </nav>
+
+      <Nav />
 
       <main>
         <Hero />

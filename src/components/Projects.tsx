@@ -2,133 +2,244 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { useRef } from 'react';
 
-const PROJECTS = [
+type Project = {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  year: string;
+  repo?: string;
+  live?: string;
+};
+
+const PROJECTS: Project[] = [
   {
     id: '01',
-    title: 'Recipe App',
-    description: 'React.js app with reverse cooking recommendation via ingredient-based Hugging Face ML models. Features local storage handling and API integration.',
-    tags: ['React.js', 'Vercel', 'Hugging Face', 'API integration'],
-    year: '2024',
+    title: 'ADAS Globus CRM',
+    description:
+      'Production CRM and outreach platform for a US/Canada accounting-staffing firm. Contacts, deals, sequences, campaigns, and CAN-SPAM/CASL checks — in daily use since November 2026.',
+    tags: ['TypeScript', 'PostgreSQL', 'Microsoft 365', 'n8n'],
+    year: '2026',
+    repo: 'https://github.com/Destroyerved/adas-globus-crm',
   },
   {
     id: '02',
-    title: 'SkillSwap',
-    description: 'Peer learning platform enabling users to exchange skills via session-based bookings. Includes basic matching logic and a no-code backend.',
-    tags: ['UI Design', 'No-code Backend', 'Prototyping'],
-    year: '2024',
+    title: 'VeinzPay',
+    description:
+      'Palm-vein payment platform: POS terminal, double-entry ledger, merchant settlement, and wallet apps. The terminal matches; the server decides every limit, balance, and PIN step.',
+    tags: ['C++', 'Node.js', 'Razorpay', 'Android'],
+    year: '2026',
+    repo: 'https://github.com/Destroyerved/palmpayment',
   },
   {
     id: '03',
-    title: 'PackPal',
-    description: 'Smart travel packing assistant web app that generates optimized packing lists based on trip duration, weather, and activities.',
-    tags: ['Web App', 'API Integration', 'Local Storage'],
-    year: '2024',
+    title: 'Veinz.Co',
+    description:
+      "Investor site for VEINZ's palm-vein payment and identity product, with a scroll-driven 3D hand and a story told through the terminal, wall unit, and metro gate.",
+    tags: ['Three.js', 'GSAP', 'Vite', 'Creative dev'],
+    year: '2026',
+    repo: 'https://github.com/Destroyerved/Veinz.Co',
+    live: 'https://veinz-eta.vercel.app',
   },
   {
     id: '04',
-    title: 'AgroScore',
-    description: 'Smart crop viability scoring tool to help farmers assess crop suitability based on soil type, climate data, and market trends.',
-    tags: ['Data Analysis', 'Scoring System', 'UI'],
-    year: '2023',
+    title: 'Domin8r',
+    description:
+      'Staffing automation for NHS Allocate BankStaff. Watches shift boards, matches nurses by skill, band, place, and availability, and alerts the team before a shift disappears.',
+    tags: ['TypeScript', 'SQLite', 'Browser extension', 'Automation'],
+    year: '2026',
+    repo: 'https://github.com/Destroyerved/Domin8r',
   },
   {
     id: '05',
-    title: 'CancerDetect',
-    description: 'AI-Powered Cancer Detection System. A deep learning model to detect potential cancer indicators from patient images and diagnostic reports with a web interface.',
-    tags: ['Deep Learning', 'XAI', 'Web App', 'Python'],
-    year: '2024',
+    title: 'Alexia',
+    description:
+      'Autonomous DevSecOps guardian built for the Nebius × NVIDIA hackathon: five agents that review, deploy, heal, secure, and snapshot a server — with RED→GREEN proof before any PR.',
+    tags: ['Python', 'NVIDIA Nemotron', 'AI agents', 'DevSecOps'],
+    year: '2026',
+    repo: 'https://github.com/Destroyerved/Alexia',
   },
   {
     id: '06',
-    title: 'ReveSoils',
-    description: 'Soil Quality Analysis Assistant. An AI-driven web platform that assesses soil health using pH, nutrient balance, and suggests suitable crops and restoration methods.',
-    tags: ['AI', 'Recommendation Engine', 'Web'],
-    year: '2023',
-  },
-  {
-    id: '07',
     title: 'Inventra',
-    description: 'Smart Inventory Management System. A full-stack platform with real-time stock tracking, low-stock alerts, and efficient CRUD operations.',
-    tags: ['Full Stack', 'Database', 'Dashboard'],
-    year: '2024',
+    description:
+      'Enterprise inventory and warehouse OS with a mobile floor terminal, 2D warehouse map, and an AI copilot. 2nd Runner Up at Codeversity 2026, IIT Gandhinagar.',
+    tags: ['React 19', 'Express', 'Gemini 2.5', 'SQLite'],
+    year: '2026',
+    repo: 'https://github.com/Destroyerved/inventra-inventory-system',
+    live: 'https://inventra-inventory-system.onrender.com/',
   },
-  {
-    id: '08',
-    title: 'Yojana Vahaan',
-    description: 'Government Scheme Access Platform built to simplify discovery and access to schemes based on eligibility, category, and user needs.',
-    tags: ['UI/UX', 'Platform Dev', 'Data Structuring'],
-    year: '2023',
-  },
-  {
-    id: '09',
-    title: 'Traffic Copilot',
-    description: 'Smart Traffic Management Assistant. Intelligent system to optimize traffic flow using real-time data insights, predictive analysis, and congestion detection.',
-    tags: ['Real-time', 'Predictive Analysis', 'Dashboard'],
-    year: '2024',
-  }
 ];
 
-function ProjectCard({ project, index }: { project: typeof PROJECTS[0], index: number }) {
-  const cardRef = useRef(null);
+const ARCHIVE = [
+  {
+    title: 'Recipe App',
+    year: '2024',
+    description: 'Ingredient-first recipe recommendations powered by Hugging Face models.',
+  },
+  {
+    title: 'SkillSwap',
+    year: '2024',
+    description: 'Peer-learning marketplace for booking skill-exchange sessions.',
+  },
+  {
+    title: 'PackPal',
+    year: '2024',
+    description: 'Weather-aware packing lists for trips, built around local storage.',
+  },
+  {
+    title: 'AgroScore',
+    year: '2023',
+    description: 'Crop viability scoring from soil, climate, and market signals.',
+  },
+  {
+    title: 'CancerDetect',
+    year: '2024',
+    description: 'Deep-learning screening aid with an explainable web interface.',
+  },
+  {
+    title: 'ReveSoils',
+    year: '2023',
+    description: 'Soil-health analysis with crop and restoration recommendations.',
+  },
+  {
+    title: 'Yojana Vahaan',
+    year: '2023',
+    description: 'Scheme discovery platform matched to eligibility and need.',
+  },
+  {
+    title: 'Traffic Copilot',
+    year: '2024',
+    description: 'Real-time traffic insights and congestion forecasting dashboard.',
+  },
+];
+
+function ProjectCard({ project }: { project: Project }) {
+  const cardRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ["0 1", "1.2 1"] // starts when top of card hits bottom of viewport, ends when top hits slightly above
+    offset: ['0 1', '1.2 1'],
   });
-  
-  const scale = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.3, 1]);
+
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
 
   return (
-    <motion.div 
+    <motion.article
       ref={cardRef}
       style={{ scale, opacity }}
-      className="group glass-panel rounded-xl p-8 flex flex-col justify-between transition-all duration-500 min-h-[300px] border-white/5 hover:border-white/20 relative overflow-hidden"
+      className="glass-panel group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl border-white/5 p-6 transition-colors duration-500 hover:border-white/20 lg:p-8"
     >
-      <div className="absolute inset-0 bg-grid opacity-10 pointer-events-none mix-blend-overlay"></div>
-      <div className="flex justify-between items-start mb-12 relative z-10">
-        <div className="text-[10px] text-white/40 tracking-widest font-mono">{project.year} — {project.id}</div>
-        <div className="flex gap-3 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <a href="#" className="text-white/40 hover:text-white transition-colors">
-            <Github size={16} />
-          </a>
-          <a href="#" className="text-white/40 hover:text-white transition-colors">
-            <ArrowUpRight size={16} />
-          </a>
+      <div className="pointer-events-none absolute inset-0 bg-grid opacity-10 mix-blend-overlay"></div>
+
+      <div className="relative z-10 flex items-start justify-between gap-4">
+        <div className="font-mono text-[10px] tracking-widest text-white/40">
+          {project.year} — {project.id}
+        </div>
+        <div className="flex items-center gap-4">
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/40 transition-colors hover:text-white"
+              aria-label={`${project.title} source code on GitHub`}
+            >
+              <Github size={16} aria-hidden="true" />
+            </a>
+          )}
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/40 transition-colors hover:text-white"
+              aria-label={`${project.title} live site`}
+            >
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
-      
-      <div className="relative z-10">
-        <h3 className="text-2xl font-light mb-4 text-white group-hover:text-emerald-400 transition-colors duration-300">{project.title}</h3>
-        <p className="text-white/50 text-sm font-light leading-relaxed mb-6">
+
+      <div className="relative z-10 mt-10">
+        <h3 className="mb-4 text-2xl font-light text-white transition-colors duration-300 group-hover:text-emerald-400">
+          {project.title}
+        </h3>
+        <p className="mb-6 text-sm font-light leading-relaxed text-white/60">
           {project.description}
         </p>
         <div className="flex flex-wrap gap-2">
-          {project.tags.map(tag => (
-            <span key={tag} className="text-[9px] px-2 py-1 border border-white/10 bg-white/5 rounded-full text-white/60 font-mono tracking-wider">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[10px] tracking-wider text-white/70"
+            >
               {tag}
             </span>
           ))}
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 relative" aria-labelledby="projects-heading">
+    <section id="projects" className="relative py-24" aria-labelledby="projects-heading">
       <div className="container mx-auto px-6 lg:px-12">
-        <div className="sticky top-0 bg-[#050505]/80 backdrop-blur-xl z-20 py-8 mb-12 flex items-center justify-between border-b border-white/5">
-          <h2 id="projects-heading" className="text-[48px] lg:text-[72px] font-light leading-[0.85] tracking-tighter">
-            Selected <span className="italic font-serif">Works</span>
+        <div className="sticky top-14 z-20 -mx-6 mb-8 flex items-end justify-between border-b border-white/5 bg-[#050505]/90 px-6 py-5 backdrop-blur-xl lg:top-[72px] lg:-mx-12 lg:px-12">
+          <h2
+            id="projects-heading"
+            className="text-[40px] font-light leading-[0.85] tracking-tighter sm:text-[48px] lg:text-[72px]"
+          >
+            Selected <span className="font-serif italic">Works</span>
           </h2>
-          <div className="hidden lg:block text-[10px] uppercase tracking-[0.3em] text-white/40">2023 — 2025</div>
+          <div className="hidden pb-2 text-[10px] uppercase tracking-[0.3em] text-white/40 lg:block">
+            2023 — 2026
+          </div>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {PROJECTS.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} index={idx} />
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
+        </div>
+
+        <div className="mt-20">
+          <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-4">
+            <h3 className="text-[10px] uppercase tracking-[0.3em] text-white/50">
+              Archive
+            </h3>
+            <a
+              href="https://github.com/destroyerved"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/50 transition-colors hover:text-white"
+            >
+              More on GitHub
+              <ArrowUpRight
+                size={12}
+                aria-hidden="true"
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+          </div>
+
+          <ul>
+            {ARCHIVE.map((project) => (
+              <li
+                key={project.title}
+                className="flex flex-col gap-1 border-b border-white/5 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+              >
+                <span className="w-12 shrink-0 font-mono text-[10px] tracking-widest text-white/40">
+                  {project.year}
+                </span>
+                <h4 className="w-44 shrink-0 text-sm text-white/80">{project.title}</h4>
+                <p className="text-sm font-light text-white/50">{project.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
