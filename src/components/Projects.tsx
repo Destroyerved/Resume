@@ -34,6 +34,16 @@ const PROJECTS: Project[] = [
   },
   {
     id: '03',
+    title: 'OrbitDesk',
+    description:
+      "Open-source remote access to your own computers: screen, shell, files, and ports, from a browser, an Android app, or a terminal. Sessions are end-to-end encrypted, so the server can't read them.",
+    tags: ['Electron', 'WebRTC', 'Node.js', 'Android'],
+    year: '2026',
+    repo: 'https://github.com/Destroyerved/orbitdesk',
+    live: 'https://destroyerved.github.io/orbitdesk/app/',
+  },
+  {
+    id: '04',
     title: 'Veinz.Co',
     description:
       "Investor site for VEINZ's palm-vein payment and identity product, with a scroll-driven 3D hand and a story told through the terminal, wall unit, and metro gate.",
@@ -42,7 +52,7 @@ const PROJECTS: Project[] = [
     live: 'https://veinz-eta.vercel.app',
   },
   {
-    id: '04',
+    id: '05',
     title: 'Domin8r',
     description:
       'Staffing automation for NHS Allocate BankStaff. Watches shift boards, matches nurses by skill, band, place, and availability, and alerts the team before a shift disappears.',
@@ -51,7 +61,7 @@ const PROJECTS: Project[] = [
     private: true,
   },
   {
-    id: '05',
+    id: '06',
     title: 'Alexia',
     description:
       'Autonomous DevSecOps guardian built for the Nebius × NVIDIA hackathon: five agents that review, deploy, heal, secure, and snapshot a server — with RED→GREEN proof before any PR.',
@@ -60,7 +70,7 @@ const PROJECTS: Project[] = [
     repo: 'https://github.com/Destroyerved/Alexia',
   },
   {
-    id: '06',
+    id: '07',
     title: 'Inventra',
     description:
       'Enterprise inventory and warehouse OS with a mobile floor terminal, 2D warehouse map, and an AI copilot. 2nd Runner Up at Codeversity 2026, IIT Gandhinagar.',
@@ -128,7 +138,7 @@ function ProjectCard({ project }: { project: Project }) {
     <motion.article
       ref={cardRef}
       style={{ scale, opacity }}
-      className="glass-panel group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl border-white/5 p-6 transition-colors duration-500 hover:border-white/20 lg:p-8"
+      className="glass-panel group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl border-white/5 p-6 transition-colors duration-500 hover:border-white/20 md:last:odd:col-span-2 lg:p-8"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-10 mix-blend-overlay"></div>
 
@@ -171,7 +181,7 @@ function ProjectCard({ project }: { project: Project }) {
         <h3 className="mb-4 text-2xl font-light text-white transition-colors duration-300 group-hover:text-emerald-400">
           {project.title}
         </h3>
-        <p className="mb-6 text-sm font-light leading-relaxed text-white/60">
+        <p className="mb-6 max-w-xl text-sm font-light leading-relaxed text-white/60">
           {project.description}
         </p>
         <div className="flex flex-wrap gap-2">

@@ -9,7 +9,7 @@ Personal portfolio for **Ved Sharma**, a Computer Engineering student building p
 
 ## What's inside
 
-- Six featured projects: ADAS Globus CRM, VeinzPay, Veinz.Co, Domin8r, Alexia, and Inventra
+- Seven featured projects: ADAS Globus CRM, VeinzPay, OrbitDesk, Veinz.Co, Domin8r, Alexia, and Inventra
 - An archive of earlier hackathon and side projects
 - Responsive layout with a mobile navigation menu
 - Scroll-driven motion, a typewriter intro, and a custom social preview image
